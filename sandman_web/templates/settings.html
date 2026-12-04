@@ -16,11 +16,11 @@
       </ul>
   </div>
   <div class="settings">
-    <form id="settings_form">
+    <form id="settings_form" method="POST">
       <div class="editbar">
         <ul>
           <li><a class="button" id="edit_button" onclick="ToggleEdit()" href="javascript:void();">Edit</a></li>
-          <li><a class="button" id="save_button" onclick="SaveSettings()" href="javascript:void();">Save</a></li>
+          <li><input class="button" id="save_button" type="submit" value="Save"></li>
         </ul>
       </div>
       {% for control in controls %}

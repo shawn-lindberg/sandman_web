@@ -14,9 +14,12 @@ blueprint = flask.Blueprint(
 )
 
 
-@blueprint.route("/settings")
+@blueprint.route("/settings", methods=["GET", "POST"])
 def home() -> str:
     """Implement the route for the settings page."""
+    if flask.request.method == "POST":
+        print(flask.request.form)
+
     control_path = pathlib.Path(
         str(flask.current_app.config["BASE_DIR"]) + "/controls"
     )
