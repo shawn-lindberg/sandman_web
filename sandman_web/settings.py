@@ -18,7 +18,38 @@ blueprint = flask.Blueprint(
 def home() -> str:
     """Implement the route for the settings page."""
     if flask.request.method == "POST":
-        print(flask.request.form)
+        name_list = flask.request.form.getlist("name")
+        moving_duration_list = flask.request.form.getlist("moving_duration")
+        cool_down_duration_list = flask.request.form.getlist(
+            "cool_down_duration"
+        )
+        up_gpio_line_list = flask.request.form.getlist("up_gpio_line")
+        down_gpio_line_list = flask.request.form.getlist("down_gpio_line")
+
+        # Combine the lists into configs.
+        _config_list = [
+            {
+                "name": name,
+                "movingDuration": moving_duration,
+                "coolDownDuration": cool_down_duration,
+                "upGPIOLine": up_gpio_line,
+                "downGPIOLine": down_gpio_line,
+            }
+            for (
+                name,
+                moving_duration,
+                cool_down_duration,
+                up_gpio_line,
+                down_gpio_line,
+            ) in zip(
+                name_list,
+                moving_duration_list,
+                cool_down_duration_list,
+                up_gpio_line_list,
+                down_gpio_line_list,
+                strict=False,
+            )
+        ]
 
     control_path = pathlib.Path(
         str(flask.current_app.config["BASE_DIR"]) + "/controls"
